@@ -1,3 +1,4 @@
+# -*- coding: utf-8 -*-
 
 class Connect4Game:
     """
@@ -55,7 +56,31 @@ class Connect4Game:
         en el atributo <is_terminal>, y si hay un ganador debe indicarse cual es en el 
         atributo <winner>.
         """
-        return None
+        # Crear una nueva instancia del juego con los mismos valores que el estado actual
+        new_state = Connect4Game(self.rows, self.cols, self.board, self.current_player)
+        
+        # Buscar la fila más baja disponible en la columna indicada por action
+        row = -1
+        for i in range(self.rows - 1, -1, -1):
+            if new_state.board[i][action] == ' ':
+                row = i
+                break
+        
+        # Si encontramos una fila disponible, colocar la ficha
+        if row != -1:
+            new_state.board[row][action] = new_state.current_player
+            
+            # Comprobar si esta acción provoca una victoria
+            if new_state.check_win(row, action):
+                new_state.is_terminal = True
+            # Comprobar si el tablero está lleno (empate)
+            elif not new_state.possible_actions():
+                new_state.is_terminal = True
+            else:
+                # Cambiar el turno al siguiente jugador
+                new_state.next_player()
+        
+        return new_state
     
     # Returns the list of (action, new_state) possible given the current state
     def successors(self):
@@ -63,7 +88,17 @@ class Connect4Game:
         Completar con el codigo necesario para generar una lista con los pares
         (accion, nuevo_estado) que serian accesibles desde el estado actual
         """
-        return []
+        successors_list = []
+        
+        # Obtener todas las acciones posibles
+        actions = self.possible_actions()
+        
+        # Para cada acción posible, generar el nuevo estado
+        for action in actions:
+            new_state = self.result_state(action)
+            successors_list.append((action, new_state))
+        
+        return successors_list
     
     # Returns the utility of the given state
     def utility(self, player):
@@ -121,7 +156,7 @@ def eval_board(state, player):
         if player == state.winner:
             score = infinity
         else:
-            score =  -infinity
+            score = -infinity
         
     else:
         """
@@ -129,9 +164,85 @@ def eval_board(state, player):
         tablero del juego (<state>), segun sea mas o menos beneficioso para el
         jugador <player>
         """
+        # Matriz de pesos basada en la importancia estratégica de cada posición
+        # Las posiciones centrales y las que participan en más líneas ganadoras tienen mayor peso
+        weights = [
+            [3, 4, 5, 7, 5, 4, 3],
+            [4, 6, 8, 10, 8, 6, 4],
+            [5, 8, 11, 13, 11, 8, 5],
+            [5, 8, 11, 13, 11, 8, 5],
+            [4, 6, 8, 10, 8, 6, 4],
+            [3, 4, 5, 7, 5, 4, 3]
+        ]
+        
         score = 0
+        
+        # Determinar quién es el oponente
+        opponent = 'B' if player == 'R' else 'R'
+        
+        # Recorrer el tablero
+        for i in range(state.rows):
+            for j in range(state.cols):
+                if state.board[i][j] == player:
+                    # Sumar el peso si la posición está ocupada por el jugador
+                    score += weights[i][j]
+                elif state.board[i][j] == opponent:
+                    # Restar el peso si está ocupada por el oponente
+                    score -= weights[i][j]
+                # Si está vacía, no hacer nada
+        
+        # Evaluar ventajas estratégicas adicionales
+        # Bonus por controlar el centro
+        center_col = state.cols // 2
+        for i in range(state.rows):
+            if state.board[i][center_col] == player:
+                score += 3
+            elif state.board[i][center_col] == opponent:
+                score -= 3
+        
+        # Evaluar amenazas de victoria (3 en línea)
+        score += evaluate_threats(state, player, 3) * 5
+        score -= evaluate_threats(state, opponent, 3) * 5
+        
+        # Evaluar pares (2 en línea)
+        score += evaluate_threats(state, player, 2) * 2
+        score -= evaluate_threats(state, opponent, 2) * 2
                     
     return score
-    
 
-        
+
+def evaluate_threats(state, player, length):
+    """
+    Evalúa las amenazas potenciales (líneas de 2 o 3 fichas que podrían convertirse en 4)
+    """
+    threats = 0
+    
+    # Direcciones: horizontal, vertical, diagonal /, diagonal \
+    directions = [(0, 1), (1, 0), (1, 1), (1, -1)]
+    
+    for row in range(state.rows):
+        for col in range(state.cols):
+            if state.board[row][col] == player:
+                for dx, dy in directions:
+                    count = 1
+                    spaces = 0
+                    
+                    # Contar en dirección positiva
+                    x, y = row + dx, col + dy
+                    for _ in range(3):
+                        if 0 <= x < state.rows and 0 <= y < state.cols:
+                            if state.board[x][y] == player:
+                                count += 1
+                            elif state.board[x][y] == ' ':
+                                spaces += 1
+                            else:
+                                break
+                            x, y = x + dx, y + dy
+                        else:
+                            break
+                    
+                    # Si tenemos una línea de longitud deseada con espacios para completar
+                    if count == length and spaces > 0:
+                        threats += 1
+    
+    return threats

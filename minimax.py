@@ -1,3 +1,4 @@
+# -*- coding: utf-8 -*-
 
 # Minimax Search
 
@@ -12,14 +13,38 @@ def max_value(state, player, max_depth):
     Completar con el codigo correspondiente a la funcion <max_value> del
     algoritmo minimax
     """
-    return 0
+    # Comprobar si hemos llegado a un estado terminal o al límite de profundidad
+    if terminal_test(state, max_depth):
+        return state.utility(player)
+    
+    # Inicializar el valor a -infinito
+    v = -infinity
+    
+    # Explorar todos los sucesores
+    for (action, successor) in state.successors():
+        # Tomar el máximo entre el valor actual y el valor mínimo del sucesor
+        v = max(v, min_value(successor, player, max_depth - 1))
+    
+    return v
 
 def min_value(state, player, max_depth):
     """
     Completar con el codigo correspondiente a la funcion <min_value> del
     algoritmo minimax
     """
-    return 0
+    # Comprobar si hemos llegado a un estado terminal o al límite de profundidad
+    if terminal_test(state, max_depth):
+        return state.utility(player)
+    
+    # Inicializar el valor a +infinito
+    v = infinity
+    
+    # Explorar todos los sucesores
+    for (action, successor) in state.successors():
+        # Tomar el mínimo entre el valor actual y el valor máximo del sucesor
+        v = min(v, max_value(successor, player, max_depth - 1))
+    
+    return v
 
 
 def minimax_search(game, max_depth=infinity):
@@ -40,4 +65,3 @@ def minimax_search(game, max_depth=infinity):
             best_score, best_action = score, action
     
     return best_action
-

@@ -1,3 +1,4 @@
+# -*- coding: utf-8 -*-
 from minimax import minimax_search
 from alphabeta import alphabeta_search
 import random
@@ -57,4 +58,3 @@ class AlphabetaPlayer(Player):
         
     def get_next_action(self, game_state):
         return alphabeta_search(game_state, self.max_depth, self.eval_fn)
-    

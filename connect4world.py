@@ -1,3 +1,4 @@
+# -*- coding: utf-8 -*-
 from Tkinter import *
 import tkMessageBox
 from connect4game import Connect4Game, eval_board
@@ -129,5 +130,3 @@ if __name__ == "__main__":
 	minimax_player = MinimaxPlayer(4)
 	alphabeta_player = AlphabetaPlayer(4, eval_board)
 	world = Connect4World(6, 7, player1=None, player2=alphabeta_player)
-	
-	
