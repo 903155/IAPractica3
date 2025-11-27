@@ -129,4 +129,94 @@ if __name__ == "__main__":
 	random_player = RandomPlayer()
 	minimax_player = MinimaxPlayer(4)
 	alphabeta_player = AlphabetaPlayer(4, eval_board)
-	world = Connect4World(6, 7, player1=None, player2=alphabeta_player)
+	world = Connect4World(6, 7, player1=minimax_player, player2=alphabeta_player)
+	
+	# ========== PRUEBAS DE CONFIGURACIÓN ==========
+	# Descomenta la configuración que quieras probar
+	
+	# Minimax (1) – Minimax (1)
+	# world = Connect4World(6, 7, player1=MinimaxPlayer(1), player2=MinimaxPlayer(1))
+	
+	# Minimax (2) – Minimax (2)
+	#world = Connect4World(6, 7, player1=MinimaxPlayer(2), player2=MinimaxPlayer(2))
+	
+	# Minimax (3) – Minimax (3)
+	# world = Connect4World(6, 7, player1=MinimaxPlayer(3), player2=MinimaxPlayer(3))
+	
+	# Minimax (4) – Minimax (4)
+	# world = Connect4World(6, 7, player1=MinimaxPlayer(4), player2=MinimaxPlayer(4))
+	
+	# Minimax (5) – Minimax (5)
+	# world = Connect4World(6, 7, player1=MinimaxPlayer(5), player2=MinimaxPlayer(5))
+	
+	# Minimax (6) – Minimax (6)
+	#world = Connect4World(6, 7, player1=MinimaxPlayer(6), player2=MinimaxPlayer(6))
+	
+	# Alpha-beta (1) – Alpha-beta (1)
+	# world = Connect4World(6, 7, player1=AlphabetaPlayer(1, eval_board), player2=AlphabetaPlayer(1, eval_board))
+	
+	# Alpha-beta (2) – Alpha-beta (2)
+	# world = Connect4World(6, 7, player1=AlphabetaPlayer(2, eval_board), player2=AlphabetaPlayer(2, eval_board))
+	
+	# Alpha-beta (3) – Alpha-beta (3)
+	# world = Connect4World(6, 7, player1=AlphabetaPlayer(3, eval_board), player2=AlphabetaPlayer(3, eval_board))
+	
+	# Alpha-beta (4) – Alpha-beta (4)
+	# world = Connect4World(6, 7, player1=AlphabetaPlayer(4, eval_board), player2=AlphabetaPlayer(4, eval_board))
+	
+	# Alpha-beta (5) – Alpha-beta (5)
+	# world = Connect4World(6, 7, player1=AlphabetaPlayer(5, eval_board), player2=AlphabetaPlayer(5, eval_board))
+	
+	# Alpha-beta (6) – Alpha-beta (6)
+	# world = Connect4World(6, 7, player1=AlphabetaPlayer(6, eval_board), player2=AlphabetaPlayer(6, eval_board))
+	
+	# Minimax (1) – Alpha-beta (1)
+	# world = Connect4World(6, 7, player1=MinimaxPlayer(1), player2=AlphabetaPlayer(1, eval_board))
+	
+	# Minimax (2) – Alpha-beta (2)
+	# world = Connect4World(6, 7, player1=MinimaxPlayer(2), player2=AlphabetaPlayer(2, eval_board))
+	
+	# Minimax (3) – Alpha-beta (3)
+	# world = Connect4World(6, 7, player1=MinimaxPlayer(3), player2=AlphabetaPlayer(3, eval_board))
+	
+	# Minimax (4) – Alpha-beta (4)
+	# world = Connect4World(6, 7, player1=MinimaxPlayer(4), player2=AlphabetaPlayer(4, eval_board))
+	
+	# Minimax (5) – Alpha-beta (5)
+	# world = Connect4World(6, 7, player1=MinimaxPlayer(5), player2=AlphabetaPlayer(5, eval_board))
+	
+	# Minimax (6) – Alpha-beta (6)
+	# world = Connect4World(6, 7, player1=MinimaxPlayer(6), player2=AlphabetaPlayer(6, eval_board))
+	
+	# Alpha-beta (1) – Minimax (1)
+	# world = Connect4World(6, 7, player1=AlphabetaPlayer(1, eval_board), player2=MinimaxPlayer(1))
+	
+	# Alpha-beta (2) – Minimax (2)
+	# world = Connect4World(6, 7, player1=AlphabetaPlayer(2, eval_board), player2=MinimaxPlayer(2))
+	
+	# Alpha-beta (3) – Minimax (3)
+	# world = Connect4World(6, 7, player1=AlphabetaPlayer(3, eval_board), player2=MinimaxPlayer(3))
+	
+	# Alpha-beta (4) – Minimax (4)
+	# world = Connect4World(6, 7, player1=AlphabetaPlayer(4, eval_board), player2=MinimaxPlayer(4))
+	
+	# Alpha-beta (5) – Minimax (5)
+	# world = Connect4World(6, 7, player1=AlphabetaPlayer(5, eval_board), player2=MinimaxPlayer(5))
+	
+	# Alpha-beta (6) – Minimax (6)
+	# world = Connect4World(6, 7, player1=AlphabetaPlayer(6, eval_board), player2=MinimaxPlayer(6))
+	
+	# Alpha-beta (1) – Minimax (6)
+	# world = Connect4World(6, 7, player1=AlphabetaPlayer(1, eval_board), player2=MinimaxPlayer(6))
+	
+	# Alpha-beta (6) – Minimax (1)
+	# world = Connect4World(6, 7, player1=AlphabetaPlayer(6, eval_board), player2=MinimaxPlayer(1))
+	
+	# Alpha-beta (3) – Minimax (1)
+	# world = Connect4World(6, 7, player1=AlphabetaPlayer(3, eval_board), player2=MinimaxPlayer(1))
+	
+	# Alpha-beta (1) – Minimax (3)
+	# world = Connect4World(6, 7, player1=AlphabetaPlayer(1, eval_board), player2=MinimaxPlayer(3))
+	
+	# Minimax (3) – Random
+	# world = Connect4World(6, 7, player1=MinimaxPlayer(3), player2=RandomPlayer())
